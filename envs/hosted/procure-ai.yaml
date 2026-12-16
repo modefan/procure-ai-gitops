@@ -13,6 +13,8 @@ global:
   hosts:
     app: procure.daleabels.com
     keycloak: auth.daleabels.com
+  # Dale's own Keycloak user (realm procure): the only one who sees the visitor statistics. An ID, not a secret.
+  siteOwnerUserId: 4f4c5989-c749-420f-a215-aaaacf39fe47
   # The live demo for reviewers: seeded data, one-click demo login, the nightly reset (02:00 Africa/Johannesburg) and the "behind the
   # scenes" panel.
   demo:
@@ -48,6 +50,11 @@ assistant:
     AI__DailyTokenCapPerTenant: "150000"
   secretEnv:
     AI__ApiKey: { secret: procure-ai-provider, key: api-key }
+
+# Visitors' countries and cities: the gateway downloads the free DB-IP Lite files monthly (procure-ai docs/admin.md "Visitors").
+gateway:
+  env:
+    Visitors__Geo__Enabled: "true"
 
 # The web app's runtime config.json: the dashboard link of the "behind the scenes" panel and the dev panel itself.
 web:
